@@ -28,3 +28,6 @@ phase[12]/twistd.*
 !tests
 !tests/**/*
 !.flake8
+__pycache__/
+!docs
+!docs/*

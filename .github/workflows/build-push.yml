@@ -44,13 +44,16 @@ jobs:
         run: pip install -r requirements-dev.txt
 
       - name: Lint with ruff
-        run: ruff check phase*/master.cfg
+        run: ruff check phase*/master.cfg scripts/*.py tests/*.py
 
       - name: Lint with flake8
-        run: flake8 phase*/master.cfg
+        run: flake8 phase*/master.cfg scripts/*.py tests/*.py
 
       - name: Stylecheck with black
-        run: black --check --diff phase*/master.cfg
+        run: black --check --diff phase*/master.cfg scripts/*.py tests/*.py
+
+      - name: Unit tests
+        run: python -m unittest discover -s tests -p 'test_*.py' -v
 
   build-test:
     name: Build and Test container

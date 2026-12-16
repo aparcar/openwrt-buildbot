@@ -52,6 +52,16 @@ jobs:
       - name: Stylecheck with black
         run: black --check --diff phase*/master.cfg
 
+      - name: Check S3 scripts with shellcheck
+        run: shellcheck -s sh scripts/s3sync.sh tests/s3sync/test.sh
+
+      - name: Test S3 upload against a local S3 server
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y rclone
+          pip install "moto[server]"
+          sh tests/s3sync/test.sh
+
   build-test:
     name: Build and Test container
     runs-on: ubuntu-latest
